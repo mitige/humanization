@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Humanization writing standard",
+    "description": "Adds a standing writing standard to every agent's system prompt, so prose is built from its material instead of the tidy, self-announcing template model drafts share: no announced roadmap, no old-way-versus-new framing, no closing restatement, the real speaker's voice, checkable specifics, nothing invented. Based on SlopShape v2 (arXiv:2609.15369v2). It adds roughly 600 to 700 prompt tokens per request and makes no extra model calls. For full rewrites and audits the agent loads the humanization skill in ~/.dsh/skills/humanization. Set scope to documents in the row config to exempt chat replies; turning the plugin off removes the section from the next request. It is an editing standard, not a detector-evasion tool."
+  }
+}

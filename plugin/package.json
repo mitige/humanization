@@ -1,0 +1,26 @@
+{
+  "name": "@local/dsh-humanization",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Always-on writing standard: adds the humanization defaults from SlopShape v2 (arXiv:2609.15369v2) to every agent's system prompt and points to the humanization skill for full rewrites and audits.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "prompt",
+    "locale/*.json",
+    "icon.svg",
+    "verify",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

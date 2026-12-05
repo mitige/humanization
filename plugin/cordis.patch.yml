@@ -1,0 +1,16 @@
+# Always-on humanization writing standard: one Host row that registers a
+# static system-prompt section for every agent in the profile.
+#
+# scope:        all        -> replies and documents (default)
+#               documents  -> documents and copy only; chat replies exempt
+# skillPointer: add a line telling the agent to load the `humanization`
+#               skill for full rewrites and audits
+# order:        section position; 8000 sits after tool guidance (5000) and
+#               before deliverable file references (9000)
+- insert:
+    - id: humanization-always
+      name: '@local/dsh-humanization'
+      config:
+        scope: all
+        skillPointer: true
+        order: 8000

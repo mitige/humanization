@@ -47,6 +47,8 @@ python3 scripts/humanize_check.py shape after.md                 # template cues
 
 Neither command detects authorship, and neither prints a score. The study tested no humanizer and this repository does not claim otherwise.
 
+These docs were written with the skill and pass `shape --fail-on-structural`.
+
 [examples/before.md](examples/before.md) is an invented post written in the tidy shape; [examples/after.md](examples/after.md) is a revision a subagent produced with the skill. On the pair, `preserve` reports `ok` with 4% of sentences unchanged, and `shape` reports no structural cues.
 
 The checker has tests, and CI runs them together with the two checks above:

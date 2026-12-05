@@ -1,0 +1,34 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Example revision preserves every fact
+        run: python3 scripts/humanize_check.py preserve examples/before.md examples/after.md
+      - name: Docs carry no strong structural cues
+        run: |
+          for file in README.md docs/*.md; do
+            python3 scripts/humanize_check.py shape "$file" --fail-on-structural
+          done
+
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Bundle checks
+        run: node plugin/verify/check.mjs
